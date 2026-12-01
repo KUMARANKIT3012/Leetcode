@@ -1,34 +1,26 @@
-#include <queue>
-using namespace std;
-
 class MedianFinder {
 private:
-    priority_queue<int> left; // Max-heap
-    priority_queue<int, vector<int>, greater<int>> right; // Min-heap
+    priority_queue<int> leftMax;
+    priority_queue<int, vector<int>, greater<int>> rightMin;
 
 public:
     MedianFinder() {}
-
+    
     void addNum(int num) {
-        if (left.empty() || num <= left.top()) {
-            left.push(num);
-        } else {
-            right.push(num);
-        }
+        leftMax.push(num);
+        rightMin.push(leftMax.top());
+        leftMax.pop();
 
-        if (left.size() > right.size() + 1) {
-            right.push(left.top());
-            left.pop();
-        } else if (right.size() > left.size()) {
-            left.push(right.top());
-            right.pop();
+        if (rightMin.size() > leftMax.size()) {
+            leftMax.push(rightMin.top());
+            rightMin.pop();
         }
     }
-
+    
     double findMedian() {
-        if (left.size() == right.size()) {
-            return (left.top() + right.top()) / 2.0;
+        if (leftMax.size() > rightMin.size()) {
+            return leftMax.top();
         }
-        return left.top();
+        return (leftMax.top() + rightMin.top()) / 2.0;
     }
 };
