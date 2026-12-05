@@ -25,3 +25,34 @@ public:
         return res;
     }
 };
+
+
+// another simpler approach to understand : 
+class Solution {
+public:
+    int characterReplacement(string s, int k) {
+        int ans = 0;
+        int n = s.length();
+        for(char c = 'A'; c <= 'Z'; c++){
+            int i = 0;
+            int j = 0;
+            int replaced = 0;
+            while(j < n){
+                if(s[j] == c) j++;
+                else if(replaced < k){
+                    j++;
+                    replaced++;
+                }
+                else if(s[i] == c){
+                    i++;
+                }
+                else{
+                    i++;
+                    replaced--;
+                }
+                ans = max(ans, j - i);
+            }
+        }
+        return ans;
+    }
+};
