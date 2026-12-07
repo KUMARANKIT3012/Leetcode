@@ -1,47 +1,45 @@
-// Neetcode approach : 
+class TrieNode {
+public:
+    unordered_map<char, TrieNode*>children;
+    bool endofword = false;
+};
+
 class Trie {
-private:
-    struct TrieNode {
-        unordered_map<char, TrieNode*> children;
-        bool endOfWord = false;
-    };
-
     TrieNode* root;
-
 public:
     Trie() {
         root = new TrieNode();
     }
     
     void insert(string word) {
-        TrieNode* cur = root;
-        for(char c : word) {
-            if(cur->children.find(c) == cur->children.end()) {
-                cur->children[c] = new TrieNode();
+        TrieNode* curr = root;
+        for(char c : word){
+            if(curr->children.find(c) == curr->children.end()){
+                curr->children[c] = new TrieNode();
             }
-            cur = cur->children[c];
+            curr = curr->children[c];
         }
-        cur->endOfWord = true;
+        curr->endofword = true;
     }
     
     bool search(string word) {
-        TrieNode* cur = root;
-        for(char c : word) {
-            if(cur->children.find(c) == cur->children.end()) {
+        TrieNode* curr = root;
+        for(char c : word){
+            if(curr->children.find(c) == curr->children.end()){
                 return false;
             }
-            cur = cur->children[c];
+            curr = curr->children[c];
         }
-        return cur->endOfWord;
+        return curr->endofword;
     }
     
     bool startsWith(string prefix) {
-        TrieNode* cur = root;
-        for(char c : prefix) {
-            if(cur->children.find(c) == cur->children.end()) {
+        TrieNode* curr = root;
+        for(char c : prefix){
+            if(curr->children.find(c) == curr->children.end()){
                 return false;
             }
-            cur = cur->children[c];
+            curr = curr->children[c];
         }
         return true;
     }
