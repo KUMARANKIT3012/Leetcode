@@ -1,31 +1,34 @@
 class MyStack {
 private:
-std::vector<int> stack;
+    queue<int> a;
+    queue<int> b;
+
 public:
     MyStack() {
     }
+    
     void push(int x) {
-        stack.push_back(x);
+        b.push(x);
+        
+        
+        while (!a.empty()){
+            b.push(a.front());
+            a.pop();
+        }
+        swap(a, b);
     }
     
     int pop() {
-        if(stack.empty()){
-            return -1;
-        }
-        int topelement = stack.back();
-        stack.pop_back();
-        return topelement;
-        
+        int c = a.front();
+        a.pop();
+        return c;
     }
     
     int top() {
-        if(stack.empty()) return -1;
-        return stack.back();
-        
+        return a.front();
     }
     
     bool empty() {
-        return stack.empty();
-        
+        return a.empty();
     }
 };
