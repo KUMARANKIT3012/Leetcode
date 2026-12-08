@@ -1,12 +1,10 @@
-// changes made 
 class Solution {
 public:
-    vector<vector<int>> res;
+    vector<vector<int>>ans;
     vector<int>subset;
-
     void dfs(vector<int>& nums, int i){
         if(i >= nums.size()){
-            res.push_back(subset);
+            ans.push_back(subset);
             return;
         }
 
@@ -18,6 +16,6 @@ public:
     }
     vector<vector<int>> subsets(vector<int>& nums) {
         dfs(nums, 0);
-        return res;
+        return ans;
     }
 };
