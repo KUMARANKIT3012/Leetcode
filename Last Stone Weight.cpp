@@ -1,24 +1,21 @@
 class Solution {
 public:
     int lastStoneWeight(vector<int>& stones) {
-        priority_queue<int>maxheap;
-
-        for(int stone : stones){
-            maxheap.push(stone);
+        priority_queue<int>mp;
+        for(int a : stones){
+            mp.push(a);
         }
 
-        while(maxheap.size() > 1){
-            int first = maxheap.top();
-            maxheap.pop();
+        while(mp.size() > 1){
+            int first = mp.top();
+            mp.pop();
 
-            int second = maxheap.top();
-            maxheap.pop();
+            int second = mp.top();
+            mp.pop();
+            
+            if(first != second) mp.push(first - second);
 
-            if(first != second){
-                maxheap.push(first - second);
-            }
         }
-
-        return maxheap.empty() ? 0 : maxheap.top();
+        return mp.empty() ? 0 : mp.top();
     }
 };
